@@ -1,0 +1,52 @@
+/* 🌟 GLOBAL STYLES */
+body {
+    background-color: #f8f9fa;
+}
+
+/* 🌟 CARD EFFECT */
+.card {
+    border-radius: 16px;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 12px 25px rgba(0,0,0,0.15);
+}
+
+/* 🌟 BUTTON EFFECT */
+.btn {
+    border-radius: 25px;
+    transition: all 0.3s ease;
+}
+
+.btn:hover {
+    transform: scale(1.05);
+}
+
+/* 🌟 PAGE FADE-IN */
+.container {
+    animation: fadeIn 0.7s ease-in;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* 🌟 NAVBAR SHADOW */
+.navbar {
+    box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+}
+
+/* 🌟 FOOTER */
+footer {
+    font-size: 14px;
+    letter-spacing: 0.5px;
+}

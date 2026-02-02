@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="text-center">
+
+    <h2 class="mb-4">Select Your Role</h2>
+
+    <div class="row g-4">
+
+        <div class="col-md-4">
+            <div class="card shadow p-4 text-center">
+                <h5>👨‍👩‍👦 Student / Parent</h5>
+                <a href="/student" class="btn btn-success mt-3">Enter</a>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card shadow p-4 text-center">
+                <h5>👨‍🏫 Faculty</h5>
+                <a href="/faculty_login" class="btn btn-info mt-3">Faculty Login</a>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card shadow p-4 text-center">
+                <h5>👑 Admin</h5>
+                <a href="/admin_login" class="btn btn-warning mt-3">Admin Login</a>
+            </div>
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

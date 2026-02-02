@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block content %}
+
+<h3 class="text-center mb-4">👨‍👩‍👦 Student / Parent Dashboard</h3>
+
+<div class="row g-4">
+
+    <div class="col-md-4">
+        <div class="card p-4 shadow text-center">
+            <h5>🗺️ Campus Map</h5>
+            <p class="text-muted">Navigate inside campus</p>
+            <a href="/map" class="btn btn-primary">Open</a>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="card p-4 shadow text-center">
+            <h5>📝 Feedback</h5>
+            <p class="text-muted">Anonymous feedback</p>
+            <a href="/feedback" class="btn btn-success">Give</a>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="card p-4 shadow text-center">
+            <h5>🤖 Help Chatbot</h5>
+            <p class="text-muted">Ask about college or app</p>
+            <a href="/chat" class="btn btn-info">Chat</a>
+        </div>
+    </div>
+
+</div>
+
+<div class="text-center mt-4">
+    <a href="/" class="btn btn-outline-secondary">⬅ Logout</a>
+</div>
+
+{% endblock %}

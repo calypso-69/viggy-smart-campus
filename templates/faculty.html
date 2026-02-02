@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Faculty Dashboard</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+
+<body class="bg-light">
+
+<div class="container mt-5">
+    <h2 class="text-center">👨‍🏫 Faculty Dashboard</h2>
+<div class="text-center mb-3">
+    <a href="/camera_capture" class="btn btn-danger">
+        📷 Open Camera
+    </a>
+</div>
+    <p class="text-center text-muted">Upload student permissions</p>
+
+    <div class="card shadow p-4 mt-4">
+        <form method="POST" action="/permissions">
+            <label>📅 Date</label>
+<input type="date" name="date" class="form-control mb-3" required>
+
+<label>📘 Branch</label>
+<select name="branch" class="form-control mb-3" required>
+    <option value="CSE">CSE</option>
+    <option value="IT">IT</option>
+    <option value="ECE">ECE</option>
+    <option value="MECH">MECH</option>
+</select>
+
+<label>🧑‍🏫 Section</label>
+<select name="section" class="form-control mb-3" required>
+    <option value="A">A</option>
+    <option value="B">B</option>
+    <option value="C">C</option>
+</select>
+
+<label>🧑‍🎓 Student IDs (comma separated)</label>
+<textarea name="student_ids"
+          class="form-control mb-3"
+          placeholder="21CSE001, 21CSE005"
+          required></textarea>
+
+<button class="btn btn-success w-100">
+    Upload Permissions
+</button>
+        </form>
+
+
+<hr class="my-4">
+
+<h4 class="text-center">🆔 Upload Student ID Card</h4>
+
+<form method="POST" action="/add_student" enctype="multipart/form-data">
+
+    <label>Student ID</label>
+    <input type="text" name="student_id" class="form-control mb-2" required>
+
+    <label>Student Name</label>
+    <input type="text" name="name" class="form-control mb-2" required>
+
+    <label>Branch</label>
+    <input type="text" name="branch" class="form-control mb-2" required>
+
+    <label>Section</label>
+    <input type="text" name="section" class="form-control mb-2" required>
+
+    <label>ID Card Photo</label>
+    <input type="file" name="photo" class="form-control mb-3" required>
+
+    <button class="btn btn-primary w-100">
+        Upload Student
+    </button>
+
+</form>
+
+    </div>
+
+    <a href="/" class="btn btn-link mt-3">⬅ Logout</a>
+</div>
+
+<hr class="my-4">
+
+<h4 class="text-center">📋 Student Records</h4>
+
+<table class="table table-bordered mt-3">
+    <tr>
+        <th>ID</th>
+        <th>Name</th>
+        <th>Branch</th>
+        <th>Section</th>
+        <th>Photo</th>
+    </tr>
+
+    {% for s in students %}
+    <tr>
+        <td>{{ s.student_id }}</td>
+        <td>{{ s.name }}</td>
+        <td>{{ s.branch }}</td>
+        <td>{{ s.section }}</td>
+        <td>
+            <img src="{{ url_for('static', filename=s.photo) }}"
+                 width="60">
+        </td>
+    </tr>
+    {% endfor %}
+</table>
+
+<hr class="my-4">
+
+<h4 class="text-center">📷 Captured Students (Pending)</h4>
+
+{% for c in captures %}
+<div class="card shadow p-3 mb-4">
+    <img src="{{ url_for('static', filename=c.image) }}"
+         width="200"
+         class="border rounded mb-2">
+
+    <form method="POST" action="/match_capture">
+        <input type="hidden" name="capture_id" value="{{ c.id }}">
+
+        <select name="student_id" class="form-control mb-2" required>
+            {% for s in students %}
+            <option value="{{ s.student_id }}">
+                {{ s.student_id }} - {{ s.name }}
+            </option>
+            {% endfor %}
+        </select>
+
+        <button class="btn btn-success w-100">
+            ✔ Match Student
+        </button>
+    </form>
+</div>
+{% endfor %}
+
+</body>
+</html>
