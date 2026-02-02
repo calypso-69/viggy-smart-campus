@@ -421,6 +421,33 @@ def logout():
     session.clear()
     return redirect("/")
 
+@app.route("/qr")
+def qr_page():
+    import qrcode
+    import os
+
+    # 🔴 CHANGE THIS URL AFTER DEPLOYMENT
+    app_url = "https://viggy-smart-campus.onrender.com"
+
+    qr_folder = "static/qr"
+    qr_path = f"{qr_folder}/viggy_entry.png"
+
+    # create qr folder if not exists
+    if not os.path.exists(qr_folder):
+        os.makedirs(qr_folder)
+
+    # generate qr code
+    qr = qrcode.make(app_url)
+    qr.save(qr_path)
+
+    return f"""
+        <h2 style='text-align:center;'>📱 Scan to Open VIGGY</h2>
+        <div style='text-align:center;'>
+            <img src='/static/qr/viggy_entry.png' width='250'><br><br>
+            <p>Scan this QR to open VIGGY on your phone</p>
+            <p><b>{app_url}</b></p>
+        </div>
+    """
 
 # ================= RUN =================
 
