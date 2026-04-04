@@ -1,35 +1,91 @@
 {% extends "base.html" %}
 {% block content %}
 
-<div class="text-center">
+<section class="viggy-gradient-bg d-flex align-items-center"
+         style="min-height: calc(100vh - 120px);">
 
-    <h2 class="mb-4">Select Your Role</h2>
+    <div class="container py-5">
 
-    <div class="row g-4">
-
-        <div class="col-md-4">
-            <div class="card shadow p-4 text-center">
-                <h5>👨‍👩‍👦 Student / Parent</h5>
-                <a href="/student" class="btn btn-success mt-3">Enter</a>
+        <!-- Heading -->
+        <div class="row justify-content-center text-center animate-fade-in mb-5">
+            <div class="col-md-8 text-white">
+                <h1 class="fw-bold mb-2">Choose Your Role</h1>
+                <p class="opacity-75 mb-0">
+                    Select how you want to access the VIGGY Smart Campus system
+                </p>
             </div>
         </div>
 
-        <div class="col-md-4">
-            <div class="card shadow p-4 text-center">
-                <h5>👨‍🏫 Faculty</h5>
-                <a href="/faculty_login" class="btn btn-info mt-3">Faculty Login</a>
+        <!-- Role Cards -->
+        <div class="row justify-content-center g-4">
+
+            <!-- Student / Parent -->
+            <div class="col-md-4 col-lg-3 animate-fade-in delay-1">
+                <a href="/student" class="text-decoration-none">
+                    <div class="viggy-card p-5 text-center h-100 role-card-hover">
+                        <div class="role-card-icon mb-3">
+                            <i class="bi bi-backpack4"></i>
+                        </div>
+                        <h4 class="fw-bold text-dark">Student / Parent</h4>
+                        <p class="text-muted small mb-3">
+                            Campus map, feedback, and assistance
+                        </p>
+                        <span class="btn btn-outline-primary rounded-pill px-4">
+                            Enter <i class="bi bi-arrow-right ms-1"></i>
+                        </span>
+                    </div>
+                </a>
             </div>
+
+            <!-- Faculty -->
+            <div class="col-md-4 col-lg-3 animate-fade-in delay-2">
+                <a href="/faculty_login" class="text-decoration-none">
+                    <div class="viggy-card p-5 text-center h-100 role-card-hover">
+                        <div class="role-card-icon text-info mb-3">
+                            <i class="bi bi-person-video3"></i>
+                        </div>
+                        <h4 class="fw-bold text-dark">Faculty</h4>
+                        <p class="text-muted small mb-3">
+                            Permissions, records, and monitoring
+                        </p>
+                        <span class="btn btn-outline-info rounded-pill px-4">
+                            Login <i class="bi bi-arrow-right ms-1"></i>
+                        </span>
+                    </div>
+                </a>
+            </div>
+
+            <!-- Admin -->
+            <div class="col-md-4 col-lg-3 animate-fade-in delay-3">
+                <a href="/admin_login" class="text-decoration-none">
+                    <div class="viggy-card p-5 text-center h-100 role-card-hover">
+                        <div class="role-card-icon text-warning mb-3">
+                            <i class="bi bi-shield-lock"></i>
+                        </div>
+                        <h4 class="fw-bold text-dark">Admin</h4>
+                        <p class="text-muted small mb-3">
+                            Analytics, controls, and oversight
+                        </p>
+                        <span class="btn btn-outline-warning rounded-pill px-4">
+                            Login <i class="bi bi-arrow-right ms-1"></i>
+                        </span>
+                    </div>
+                </a>
+            </div>
+
         </div>
 
-        <div class="col-md-4">
-            <div class="card shadow p-4 text-center">
-                <h5>👑 Admin</h5>
-                <a href="/admin_login" class="btn btn-warning mt-3">Admin Login</a>
+        <!-- Back -->
+        <div class="row mt-5 text-center animate-fade-in delay-3">
+            <div class="col">
+                <a href="/" class="text-white-50 text-decoration-none small">
+                    <i class="bi bi-arrow-left"></i> Back to Home
+                </a>
             </div>
         </div>
 
     </div>
 
-</div>
+</section>
 
 {% endblock %}

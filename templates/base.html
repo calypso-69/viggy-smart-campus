@@ -1,24 +1,35 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-    <title>VIGGY | VIIT</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
+    <title>VIGGY | Vignan Institute of Information Technology</title>
+
+    <!-- Bootstrap CSS -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
-      <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+    <!-- Bootstrap Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" rel="stylesheet">
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 
     <style>
         body {
             font-family: "Segoe UI", Arial, sans-serif;
+            background-color: #f8f9fa;
         }
-        .navbar-brand {
-            font-weight: bold;
-            letter-spacing: 1px;
+
+        .viggy-navbar {
+            background: linear-gradient(90deg, #0f2027, #203a43, #2c5364);
         }
+
         footer {
             background: #0f2027;
             color: white;
-            padding: 10px 0;
-            margin-top: 50px;
+            padding: 12px 0;
+            margin-top: 40px;
         }
     </style>
 </head>
@@ -26,30 +37,31 @@
 <body>
 
 <!-- 🔷 HEADER -->
-<nav class="navbar navbar-expand-lg navbar-dark"
-     style="background:linear-gradient(90deg,#0f2027,#203a43,#2c5364);">
-    <div class="container-fluid">
-        <span class="navbar-brand">
+<nav class="navbar navbar-dark viggy-navbar shadow-sm">
+    <div class="container-fluid px-4">
+        <span class="navbar-brand fw-bold">
             🏫 VIGNAN INSTITUTE OF INFORMATION TECHNOLOGY
         </span>
-        <span class="text-white">
+        <span class="text-white d-none d-md-inline">
             | 🤖 VIGGY Smart Campus
         </span>
     </div>
 </nav>
 
 <!-- 🔶 PAGE CONTENT -->
-<div class="container mt-4">
-    {% block content %}{% endblock %}
-</div>
+<!-- ❗ NO container here — pages control their own layout -->
+{% block content %}{% endblock %}
 
 <!-- 🔷 FOOTER -->
 <footer class="text-center">
     <small>
-        © 2026 VIGNAN INSTITUTE OF INFORMATION TECHNOLOGY |
-        Smart Campus System – VIGGY
+        © 2026 VIGNAN INSTITUTE OF INFORMATION TECHNOLOGY<br>
+        Smart Campus System – <strong>VIGGY</strong>
     </small>
 </footer>
+
+<!-- Bootstrap JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
 
 </body>
 </html>

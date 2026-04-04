@@ -1,38 +1,81 @@
 {% extends "base.html" %}
 {% block content %}
 
-<h3 class="text-center mb-4">👨‍👩‍👦 Student / Parent Dashboard</h3>
+<div class="container py-5">
 
-<div class="row g-4">
-
-    <div class="col-md-4">
-        <div class="card p-4 shadow text-center">
-            <h5>🗺️ Campus Map</h5>
-            <p class="text-muted">Navigate inside campus</p>
-            <a href="/map" class="btn btn-primary">Open</a>
+    <!-- Welcome Section -->
+    <div class="row mb-5 animate-fade-in">
+        <div class="col-12">
+            <div class="viggy-card p-4 border-start border-5 border-primary">
+                <h2 class="fw-bold mb-1">Welcome to VIGGY 👋</h2>
+                <p class="text-muted mb-0">
+                    Access campus services quickly and easily.
+                </p>
+            </div>
         </div>
     </div>
 
-    <div class="col-md-4">
-        <div class="card p-4 shadow text-center">
-            <h5>📝 Feedback</h5>
-            <p class="text-muted">Anonymous feedback</p>
-            <a href="/feedback" class="btn btn-success">Give</a>
+    <h4 class="fw-bold mb-4 animate-fade-in delay-1">Quick Actions</h4>
+
+    <!-- Action Cards -->
+    <div class="row g-4 mb-5">
+
+        <!-- Map -->
+        <div class="col-md-4 animate-fade-in delay-1">
+            <a href="/map" class="text-decoration-none">
+                <div class="viggy-card p-4 h-100 text-center">
+                    <div class="bg-info bg-opacity-10 text-info rounded-circle d-inline-flex p-3 mb-3">
+                        <i class="bi bi-map fs-2"></i>
+                    </div>
+                    <h4 class="fw-bold text-dark">Campus Map</h4>
+                    <p class="text-muted small">
+                        Navigate classrooms, labs, and washrooms.
+                    </p>
+                    <span class="btn btn-outline-info rounded-pill w-100 mt-2">
+                        Open Map
+                    </span>
+                </div>
+            </a>
         </div>
+
+        <!-- Feedback -->
+        <div class="col-md-4 animate-fade-in delay-2">
+            <a href="/feedback" class="text-decoration-none">
+                <div class="viggy-card p-4 h-100 text-center">
+                    <div class="bg-warning bg-opacity-10 text-warning rounded-circle d-inline-flex p-3 mb-3">
+                        <i class="bi bi-chat-heart fs-2"></i>
+                    </div>
+                    <h4 class="fw-bold text-dark">Feedback</h4>
+                    <p class="text-muted small">
+                        Rate facilities, faculty, and hygiene.
+                    </p>
+                    <span class="btn btn-outline-warning rounded-pill w-100 mt-2">
+                        Rate Now
+                    </span>
+                </div>
+            </a>
+        </div>
+
+        <!-- Chatbot -->
+        <div class="col-md-4 animate-fade-in delay-3">
+            <a href="/chat" class="text-decoration-none">
+                <div class="viggy-card p-4 h-100 text-center">
+                    <div class="bg-success bg-opacity-10 text-success rounded-circle d-inline-flex p-3 mb-3">
+                        <i class="bi bi-chat-dots fs-2"></i>
+                    </div>
+                    <h4 class="fw-bold text-dark">Help Chatbot</h4>
+                    <p class="text-muted small">
+                        Ask questions about college & app.
+                    </p>
+                    <span class="btn btn-outline-success rounded-pill w-100 mt-2">
+                        Chat Now
+                    </span>
+                </div>
+            </a>
+        </div>
+
     </div>
 
-    <div class="col-md-4">
-        <div class="card p-4 shadow text-center">
-            <h5>🤖 Help Chatbot</h5>
-            <p class="text-muted">Ask about college or app</p>
-            <a href="/chat" class="btn btn-info">Chat</a>
-        </div>
-    </div>
-
-</div>
-
-<div class="text-center mt-4">
-    <a href="/" class="btn btn-outline-secondary">⬅ Logout</a>
 </div>
 
 {% endblock %}

@@ -1,17 +1,377 @@
 {% extends "base.html" %}
+
 {% block content %}
 
-<h3 class="text-center">🗺️ Campus Navigation</h3>
-<p class="text-center text-muted">VIGNAN INSTITUTE OF INFORMATION TECHNOLOGY</p>
+<style>
 
-<div class="d-grid gap-3 col-6 mx-auto mt-4">
-    <a href="/map/library" class="btn btn-primary">📚 Library</a>
-    <a href="/map/admin" class="btn btn-warning">🏢 Admin Office</a>
-    <a href="/map/cse" class="btn btn-success">💻 CSE Department</a>
+body{
+background:#f5f7fb;
+}
+
+/* Header */
+.header-bar{
+display:flex;
+align-items:center;
+justify-content:space-between;
+margin-bottom:15px;
+}
+
+/* Map container */
+.map-wrapper{
+position:relative;
+height:80vh;
+overflow:auto;
+border-radius:12px;
+background:white;
+border:1px solid #ddd;
+cursor:grab;
+}
+
+/* Map image */
+#mapImage{
+width:100%;
+transform-origin:0 0;
+transition:transform .1s;
+}
+
+/* Room pins */
+.pin{
+position:absolute;
+width:16px;
+height:16px;
+background:red;
+border-radius:50%;
+transform:translate(-50%,-50%);
+z-index:5;
+}
+
+/* Route line */
+.route{
+position:absolute;
+height:4px;
+background:#007bff;
+transform-origin:left center;
+z-index:4;
+}
+
+/* Blue user dot */
+.user-dot{
+position:absolute;
+width:18px;
+height:18px;
+background:#1e90ff;
+border-radius:50%;
+transform:translate(-50%,-50%);
+z-index:6;
+box-shadow:0 0 8px rgba(0,0,255,0.6);
+}
+
+.control-panel{
+background:white;
+padding:15px;
+border-radius:10px;
+box-shadow:0 2px 10px rgba(0,0,0,0.08);
+margin-bottom:10px;
+}
+
+.floor-buttons button{
+margin-right:6px;
+margin-bottom:6px;
+}
+
+</style>
+
+
+<div class="container-fluid">
+
+<!-- HEADER -->
+
+<div class="header-bar">
+
+<div class="d-flex align-items-center">
+
+<a href="/student" class="btn btn-light me-3">
+<i class="bi bi-arrow-left"></i>
+</a>
+
+<h4 class="fw-bold m-0">VIGGY Smart Campus Navigation</h4>
+
 </div>
 
-<div class="text-center mt-4">
-    <a href="/student" class="btn btn-outline-secondary">⬅ Back</a>
+<button class="btn btn-primary" onclick="openGoogleMaps()">
+Google Maps
+</button>
+
 </div>
+
+
+<!-- CONTROL PANEL -->
+
+<div class="control-panel">
+
+<div class="row g-2">
+
+<div class="col-md-3">
+<input id="startRoom" class="form-control" placeholder="Start Room">
+</div>
+
+<div class="col-md-3">
+<input id="endRoom" class="form-control" placeholder="Destination">
+</div>
+
+<div class="col-md-2 d-grid">
+<button class="btn btn-success" onclick="findRoute()">
+Find Route
+</button>
+</div>
+
+<div class="col-md-2 d-grid">
+<button class="btn btn-secondary" onclick="clearRoute()">
+Clear
+</button>
+</div>
+
+<div class="col-md-2 d-grid">
+<button class="btn btn-info" onclick="startNavigation()">
+Start Navigation
+</button>
+</div>
+
+</div>
+
+</div>
+
+
+<!-- FLOOR BUTTONS -->
+
+<div class="floor-buttons mb-3">
+
+<button class="btn btn-outline-dark" onclick="loadMap('campus')">Campus</button>
+<button class="btn btn-outline-dark" onclick="loadMap('floor1')">1st Floor</button>
+<button class="btn btn-outline-dark" onclick="loadMap('floor2')">2nd Floor</button>
+<button class="btn btn-outline-dark" onclick="loadMap('floor3')">3rd Floor</button>
+<button class="btn btn-outline-dark" onclick="loadMap('floor4')">4th Floor</button>
+
+</div>
+
+
+<!-- MAP -->
+
+<div class="map-wrapper" id="mapWrapper">
+
+<img id="mapImage" src="{{ url_for('static', filename='maps/campus.png') }}">
+
+<div id="pins"></div>
+<div id="routes"></div>
+
+<div id="userDot" class="user-dot" style="display:none"></div>
+
+</div>
+
+</div>
+
+
+<script>
+
+/* =============================
+ZOOM SYSTEM
+============================= */
+
+let scale=1
+const map=document.getElementById("mapImage")
+const wrapper=document.getElementById("mapWrapper")
+
+wrapper.addEventListener("wheel",function(e){
+
+e.preventDefault()
+
+if(e.deltaY<0){
+scale+=0.1
+}else{
+scale-=0.1
+}
+
+scale=Math.min(Math.max(.6,scale),3)
+
+map.style.transform="scale("+scale+")"
+
+})
+
+/* =============================
+LOAD FLOOR
+============================= */
+
+function loadMap(name){
+
+map.src="/static/maps/"+name+".png"
+
+document.getElementById("pins").innerHTML=""
+document.getElementById("routes").innerHTML=""
+
+}
+
+/* =============================
+GOOGLE MAPS
+============================= */
+
+function openGoogleMaps(){
+
+window.open(
+"https://www.google.com/maps/search/?api=1&query=Vignan%27s+Institute+of+Information+Technology"
+)
+
+}
+
+/* =============================
+ROOM DATABASE
+============================= */
+
+const rooms={
+
+"A21":[12,60],
+"A22":[15,55],
+"A23":[18,50],
+
+"B21":[30,15],
+"B22":[33,20],
+
+"C21":[40,30],
+
+"D21":[55,20],
+"D22":[58,25],
+"D23":[61,30],
+
+"E21":[70,15],
+"E22":[73,20],
+
+"Library":[50,80]
+
+}
+
+/* =============================
+DRAW PIN
+============================= */
+
+function drawPin(pos){
+
+let p=document.createElement("div")
+
+p.className="pin"
+
+p.style.left=pos[0]+"%"
+p.style.top=pos[1]+"%"
+
+document.getElementById("pins").appendChild(p)
+
+}
+
+/* =============================
+DRAW ROUTE
+============================= */
+
+function drawLine(a,b){
+
+let line=document.createElement("div")
+
+line.className="route"
+
+let dx=b[0]-a[0]
+let dy=b[1]-a[1]
+
+let length=Math.sqrt(dx*dx+dy*dy)
+let angle=Math.atan2(dy,dx)*180/Math.PI
+
+line.style.width=length+"%"
+line.style.left=a[0]+"%"
+line.style.top=a[1]+"%"
+line.style.transform="rotate("+angle+"deg)"
+
+document.getElementById("routes").appendChild(line)
+
+}
+
+/* =============================
+CLEAR ROUTE
+============================= */
+
+function clearRoute(){
+
+document.getElementById("pins").innerHTML=""
+document.getElementById("routes").innerHTML=""
+
+}
+
+/* =============================
+VOICE
+============================= */
+
+function speak(text){
+
+const speech=new SpeechSynthesisUtterance(text)
+
+speech.lang="en-US"
+
+window.speechSynthesis.speak(speech)
+
+}
+
+/* =============================
+ROUTE FINDER
+============================= */
+
+function findRoute(){
+
+let start=document.getElementById("startRoom").value.trim()
+let end=document.getElementById("endRoom").value.trim()
+
+if(!(start in rooms)||!(end in rooms)){
+alert("Room not found")
+return
+}
+
+let s=rooms[start]
+let e=rooms[end]
+
+clearRoute()
+
+drawPin(s)
+drawPin(e)
+
+drawLine(s,e)
+
+speak("Navigation started")
+
+}
+
+/* =============================
+BLUE DOT NAVIGATION
+============================= */
+
+function startNavigation(){
+
+if(!navigator.geolocation){
+
+alert("Geolocation not supported")
+
+return
+}
+
+navigator.geolocation.watchPosition(function(pos){
+
+let x=50+Math.random()*10
+let y=50+Math.random()*10
+
+const dot=document.getElementById("userDot")
+
+dot.style.display="block"
+
+dot.style.left=x+"%"
+dot.style.top=y+"%"
+
+})
+
+}
+
+</script>
 
 {% endblock %}

@@ -1,120 +1,227 @@
-<!DOCTYPE html>
-<html>
-<head>
-    <title>VIGGY | Admin Dashboard</title>
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
-</head>
+{% extends "base.html" %}
 
-<body class="bg-dark text-light">
+{% block content %}
 
-<div class="container mt-5">
+<style>
+.viggy-card{
+background:white;
+border-radius:10px;
+box-shadow:0 2px 10px rgba(0,0,0,0.08);
+}
+</style>
 
-    <!-- HEADER -->
-    <h2 class="text-center">👑 Admin Dashboard</h2>
-    <p class="text-center text-secondary">
-        System overview & control panel
-    </p>
+<div class="d-flex min-vh-100">
 
-    <hr>
+<!-- SIDEBAR -->
+<div class="admin-sidebar p-3 d-flex flex-column"
+style="width:260px; position:fixed; height:100vh; background:#1e293b;">
 
-    <!-- FEEDBACK ANALYTICS -->
-    <h4 class="mt-4">📊 Feedback Analytics (Average Ratings)</h4>
+<h5 class="text-white fw-bold mb-4">VIGGY Admin</h5>
 
-    <table class="table table-dark table-bordered mt-3">
-        <tr>
-            <th>Category</th>
-            <th>Average Rating</th>
-        </tr>
-        <tr><td>Bathroom</td><td>{{ averages.bathroom | round(2) if averages.bathroom else "N/A" }}</td></tr>
-        <tr><td>Cleanliness</td><td>{{ averages.cleanliness | round(2) if averages.cleanliness else "N/A" }}</td></tr>
-        <tr><td>Teachers</td><td>{{ averages.teachers | round(2) if averages.teachers else "N/A" }}</td></tr>
-        <tr><td>Subjects</td><td>{{ averages.subjects | round(2) if averages.subjects else "N/A" }}</td></tr>
-        <tr><td>Infrastructure</td><td>{{ averages.infrastructure | round(2) if averages.infrastructure else "N/A" }}</td></tr>
-        <tr><td>Security</td><td>{{ averages.security | round(2) if averages.security else "N/A" }}</td></tr>
-        <tr><td>Overall</td><td>{{ averages.overall | round(2) if averages.overall else "N/A" }}</td></tr>
-    </table>
+<ul class="list-unstyled flex-grow-1">
+<li class="mb-3">
+<a class="text-white text-decoration-none">
+<i class="bi bi-speedometer2 me-2"></i> Dashboard
+</a>
+</li>
+</ul>
 
-    <hr>
+<div class="mt-auto">
 
-    <!-- FACULTY PERMISSIONS -->
-    <h4 class="mt-4">📝 Faculty Permissions (Branch & Section Wise)</h4>
+<a href="/" class="text-white text-decoration-none d-block mb-2">
+<i class="bi bi-house me-2"></i> Home
+</a>
 
-    {% if permissions %}
-    <table class="table table-dark table-bordered mt-3">
-        <tr>
-            <th>Date</th>
-            <th>Branch</th>
-            <th>Section</th>
-            <th>Student ID</th>
-            <th>Action</th>
-        </tr>
-
-        {% for p in permissions %}
-        <tr>
-            <td>{{ p.date }}</td>
-            <td>{{ p.branch }}</td>
-            <td>{{ p.section }}</td>
-            <td>{{ p.student_id }}</td>
-            <td>
-                <a href="/delete_permission/{{ p.id }}"
-                   class="btn btn-sm btn-danger"
-                   onclick="return confirm('Remove this permission?');">
-                    Remove
-                </a>
-            </td>
-        </tr>
-        {% endfor %}
-    </table>
-<hr class="my-4">
-
-<h4 class="mt-4">📷 Captured Students (Faculty Verified)</h4>
-
-<table class="table table-dark table-bordered mt-3">
-    <tr>
-        <th>Captured Image</th>
-        <th>Matched Student ID</th>
-        <th>Status</th>
-    </tr>
-
-    {% for c in captures %}
-    <tr>
-        <td>
-            <img src="{{ url_for('static', filename=c.image) }}"
-                 width="80"
-                 class="rounded border">
-        </td>
-
-        <td>
-            {% if c.matched_student %}
-                {{ c.matched_student }}
-            {% else %}
-                <span class="text-warning">Not Matched</span>
-            {% endif %}
-        </td>
-
-        <td>
-            {% if c.matched_student %}
-                <span class="badge bg-success">Verified</span>
-            {% else %}
-                <span class="badge bg-secondary">Pending</span>
-            {% endif %}
-        </td>
-    </tr>
-    {% endfor %}
-</table>
-
-    {% else %}
-        <p class="text-muted">No permissions uploaded yet.</p>
-    {% endif %}
-
-    <hr>
-
-    <!-- FOOTER BUTTON -->
-    <div class="text-center mt-4">
-        <a href="/" class="btn btn-outline-light">⬅ Logout</a>
-    </div>
+<a href="/logout" class="text-danger text-decoration-none">
+<i class="bi bi-box-arrow-left me-2"></i> Logout
+</a>
 
 </div>
 
-</body>
-</html>
+</div>
+
+
+<!-- MAIN CONTENT -->
+<div class="flex-grow-1" style="margin-left:260px; background:#f1f5f9;">
+
+<!-- HEADER -->
+<div class="bg-white shadow-sm p-3 d-flex justify-content-between align-items-center">
+
+<h4 class="fw-bold m-0">Admin Dashboard</h4>
+
+<div>
+
+<a href="/" class="btn btn-outline-secondary btn-sm me-2">
+<i class="bi bi-house"></i> Home
+</a>
+
+<a href="/logout" class="btn btn-danger btn-sm">
+Logout
+</a>
+
+</div>
+
+</div>
+
+
+<div class="container-fluid p-4">
+
+<!-- FEEDBACK ANALYTICS -->
+<div class="viggy-card p-4 mb-4">
+
+<h5 class="fw-bold mb-3">Feedback Analytics</h5>
+
+<div class="d-flex align-items-end gap-3">
+
+{% for avg in averages %}
+
+<div style="width:60px">
+
+<div style="height:{{ (avg or 0)*20 }}px;
+background:#3b82f6;
+border-radius:4px;">
+</div>
+
+<small>{{ avg|round(1) }}</small>
+
+</div>
+
+{% endfor %}
+
+</div>
+
+</div>
+
+
+<!-- FACULTY PERMISSIONS -->
+<div class="viggy-card p-4 mb-4">
+
+<h5 class="fw-bold mb-3">Faculty Permissions</h5>
+
+<table class="table table-bordered">
+
+<thead>
+<tr>
+<th>Date</th>
+<th>Branch</th>
+<th>Section</th>
+<th>Student</th>
+</tr>
+</thead>
+
+<tbody>
+
+{% for p in permissions %}
+
+<tr>
+<td>{{ p.date }}</td>
+<td>{{ p.branch }}</td>
+<td>{{ p.section }}</td>
+<td>{{ p.student_id }}</td>
+</tr>
+
+{% endfor %}
+
+</tbody>
+
+</table>
+
+</div>
+
+
+<!-- CAPTURED STUDENTS -->
+<div class="viggy-card p-4 mb-4">
+
+<h5 class="fw-bold mb-3">Captured Students</h5>
+
+{% if captures|length == 0 %}
+<p class="text-muted">No captures yet</p>
+{% endif %}
+
+<div class="row">
+
+{% for c in captures %}
+
+<div class="col-md-3 mb-3">
+
+<div class="card p-2 shadow-sm">
+
+<img src="{{ url_for('static', filename=c.image) }}"
+class="img-fluid rounded">
+
+<div class="mt-2">
+
+<small>
+
+Matched Student:
+<strong>{{ c.matched_student or "Not matched yet" }}</strong>
+
+<br>
+
+Status:
+
+{% if c.status == "Not Allowed" %}
+<span class="text-danger fw-bold">🚨 Not Allowed</span>
+
+{% elif c.status == "Pending" %}
+<span class="text-warning fw-bold">Pending</span>
+
+{% else %}
+<span class="text-success">Allowed</span>
+{% endif %}
+
+</small>
+
+</div>
+
+</div>
+
+</div>
+
+{% endfor %}
+
+</div>
+
+</div>
+
+
+<!-- FEEDBACK COMMENTS -->
+<div class="viggy-card p-4">
+
+<h5 class="fw-bold mb-3">Feedback Comments</h5>
+
+<table class="table table-bordered">
+
+<thead>
+<tr>
+<th>Category</th>
+<th>Rating</th>
+<th>Comment</th>
+</tr>
+</thead>
+
+<tbody>
+
+{% for f in feedback %}
+
+<tr>
+<td>{{ f.category }}</td>
+<td>{{ f.rating }}</td>
+<td>{{ f.comment }}</td>
+</tr>
+
+{% endfor %}
+
+</tbody>
+
+</table>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,308 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="d-flex min-vh-100">
+
+<!-- ================= SIDEBAR ================= -->
+<div class="viggy-gradient-bg text-white p-3 d-flex flex-column"
+style="width:280px; position:fixed; height:100vh;">
+
+<div class="mb-4 px-3 mt-2">
+<h4 class="fw-bold m-0">
+VIGGY <span class="fs-6 fw-light opacity-75">Faculty</span>
+</h4>
+</div>
+
+<ul class="list-unstyled flex-grow-1">
+
+<li class="mb-2">
+<a class="sidebar-link active">
+<i class="bi bi-grid me-2"></i> Dashboard
+</a>
+</li>
+
+</ul>
+
+<div class="mt-auto border-top border-white border-opacity-25 pt-3">
+
+<a href="/" class="sidebar-link">
+<i class="bi bi-house me-2"></i> Home
+</a>
+
+<a href="/logout" class="sidebar-link text-danger-emphasis">
+<i class="bi bi-box-arrow-left me-2"></i> Logout
+</a>
+
+</div>
+
+</div>
+
+
+<!-- ================= MAIN ================= -->
+<div class="flex-grow-1" style="background:#f4f6f9; margin-left:280px;">
+
+<header class="bg-white shadow-sm p-3 mb-4 d-flex justify-content-between align-items-center">
+
+<h5 class="fw-bold m-0 text-secondary">Faculty Portal</h5>
+
+</header>
+
+
+<div class="container-fluid px-4 pb-5">
+
+<!-- ================= DETECTION SYSTEM ================= -->
+
+<div class="viggy-card p-4 mb-4 text-center">
+
+<h5 class="fw-bold mb-3">Bunk Detection System</h5>
+
+{% if status == "ON" %}
+
+<p class="text-success fw-bold">
+🟢 Detection ACTIVE
+</p>
+
+<a href="/stop_detection" class="btn btn-danger">
+Stop Detection
+</a>
+
+{% else %}
+
+<p class="text-danger fw-bold">
+🔴 Detection OFF
+</p>
+
+<a href="/start_detection" class="btn btn-success">
+Start Detection
+</a>
+
+{% endif %}
+
+</div>
+
+
+<!-- ================= LIVE CAMERA ================= -->
+
+<div class="viggy-card p-4 mb-4 text-center">
+
+<h5 class="fw-bold mb-3">Live Corridor Camera</h5>
+
+<img src="/video_feed"
+style="width:100%; max-width:500px; border-radius:10px;">
+
+</div>
+
+
+
+<!-- ================= STATS ================= -->
+
+<div class="row g-3 mb-4">
+
+<div class="col-md-4">
+<div class="viggy-card p-3 border-primary">
+<small class="text-muted fw-bold">TOTAL STUDENTS</small>
+<h2 class="fw-bold mb-0">{{ students|length }}</h2>
+</div>
+</div>
+
+<div class="col-md-4">
+<div class="viggy-card p-3 border-success">
+<small class="text-muted fw-bold">CAPTURES</small>
+<h2 class="fw-bold mb-0">{{ captures|length }}</h2>
+</div>
+</div>
+
+<div class="col-md-4">
+<div class="viggy-card p-3 border-warning">
+
+<small class="text-muted fw-bold">SYSTEM STATUS</small>
+
+{% if status == "ON" %}
+<h2 class="fw-bold mb-0 text-success">ACTIVE</h2>
+{% else %}
+<h2 class="fw-bold mb-0 text-danger">OFF</h2>
+{% endif %}
+
+</div>
+</div>
+
+</div>
+
+
+
+<!-- ================= PERMISSION UPLOAD ================= -->
+
+<div class="viggy-card p-4 mb-4">
+
+<h5 class="fw-bold mb-3">Upload Permissions</h5>
+
+<form method="POST" action="/permissions">
+
+<input type="date" name="date" class="form-control mb-2" required>
+
+<select name="branch" class="form-control mb-2" required>
+
+<option>CSE</option>
+<option>IT</option>
+<option>ECE</option>
+<option>MECH</option>
+
+</select>
+
+<select name="section" class="form-control mb-2" required>
+
+<option>A</option>
+<option>B</option>
+<option>C</option>
+
+</select>
+
+<textarea name="student_ids"
+class="form-control mb-3"
+placeholder="21CSE001, 21CSE005"
+required></textarea>
+
+<button class="btn btn-primary w-100">
+Upload Permissions
+</button>
+
+</form>
+
+</div>
+
+
+
+<!-- ================= ADD STUDENT ================= -->
+
+<div class="viggy-card p-4 mb-4">
+
+<h5 class="fw-bold mb-3">Upload Student ID Card</h5>
+
+<form method="POST" action="/add_student" enctype="multipart/form-data">
+
+<input type="text" name="student_id" class="form-control mb-2" placeholder="Student ID" required>
+
+<input type="text" name="name" class="form-control mb-2" placeholder="Name" required>
+
+<input type="text" name="branch" class="form-control mb-2" placeholder="Branch" required>
+
+<input type="text" name="section" class="form-control mb-2" placeholder="Section" required>
+
+<input type="file" name="photo" class="form-control mb-3" required>
+
+<button class="btn btn-primary w-100">
+Upload Student
+</button>
+</form>
+
+</div>
+
+
+
+<!-- ================= STUDENT TABLE ================= -->
+
+<div class="viggy-card p-4 mb-4">
+
+<h5 class="fw-bold mb-3">Student Records</h5>
+
+<table class="table table-bordered">
+
+<tr>
+<th>ID</th>
+<th>Name</th>
+<th>Branch</th>
+<th>Section</th>
+<th>Photo</th>
+</tr>
+
+{% for s in students %}
+
+<tr>
+
+<td>{{ s.student_id }}</td>
+<td>{{ s.name }}</td>
+<td>{{ s.branch }}</td>
+<td>{{ s.section }}</td>
+
+<td>
+<img src="{{ url_for('static', filename=s.photo) }}" width="60">
+</td>
+
+</tr>
+
+{% endfor %}
+
+</table>
+
+</div>
+
+
+
+<!-- ================= CAPTURED STUDENTS ================= -->
+
+<div class="viggy-card p-4">
+
+<h5 class="fw-bold mb-3">Captured Students</h5>
+
+{% if captures|length == 0 %}
+
+<p class="text-muted">No captured students yet.</p>
+
+{% endif %}
+
+
+{% for c in captures %}
+
+<div class="card p-3 mb-3">
+
+<img src="{{ url_for('static', filename=c.image) }}"
+width="200"
+class="mb-2">
+
+<form method="POST" action="/match_student">
+
+<input type="hidden" name="capture_id" value="{{ c.id }}">
+
+<select name="student_id" class="form-control mb-2" required>
+
+{% for s in students %}
+
+<option value="{{ s.student_id }}">
+{{ s.student_id }} - {{ s.name }}
+</option>
+
+{% endfor %}
+
+</select>
+
+<div class="d-flex gap-2">
+
+<button name="decision" value="Allowed"
+class="btn btn-success w-100">
+✔ Allowed
+</button>
+
+<button name="decision" value="Not Allowed"
+class="btn btn-danger w-100">
+🚨 Not Allowed
+</button>
+
+</div>
+
+</form>
+
+</div>
+
+{% endfor %}
+
+</div>
+
+
+
+</div>
+</div>
+
+</div>
+
+{% endblock %}

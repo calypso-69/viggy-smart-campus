@@ -1,0 +1,196 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="container mt-4">
+
+<!-- Header -->
+<div class="d-flex align-items-center mb-3">
+
+<a href="/student" class="btn btn-light me-3">
+<i class="bi bi-arrow-left"></i>
+</a>
+
+<h4 class="fw-bold m-0">🤖 VIGGY AI Assistant</h4>
+
+</div>
+
+
+<!-- Chat Box -->
+
+<div id="chatBox"
+style="
+height:400px;
+overflow-y:auto;
+background:white;
+padding:15px;
+border-radius:10px;
+border:1px solid #ddd;
+">
+
+<div style="background:#eee;padding:8px;border-radius:8px;display:inline-block">
+Hello! I am VIGGY AI. Ask me anything about the college.
+</div>
+
+</div>
+
+
+<!-- Input Area -->
+
+<div class="input-group mt-3">
+
+<button onclick="startVoice()" class="btn btn-light">
+🎤
+</button>
+
+<input
+id="message"
+type="text"
+class="form-control"
+placeholder="Ask something about VIIT..."
+>
+
+<button onclick="sendMessage()" class="btn btn-primary">
+Send
+</button>
+
+</div>
+
+</div>
+
+
+
+<script>
+
+const chatBox = document.getElementById("chatBox")
+const input = document.getElementById("message")
+
+
+
+/* =========================
+ENTER KEY SUPPORT
+========================= */
+
+input.addEventListener("keypress", function(e){
+
+if(e.key === "Enter"){
+sendMessage()
+}
+
+})
+
+
+
+/* =========================
+SEND MESSAGE
+========================= */
+
+async function sendMessage(){
+
+const msg = input.value.trim()
+
+if(!msg) return
+
+
+// USER MESSAGE
+
+chatBox.innerHTML +=
+"<div style='text-align:right;margin:10px'>" +
+"<div style='background:#0d6efd;color:white;padding:8px;border-radius:8px;display:inline-block'>" +
+msg +
+"</div></div>"
+
+
+// SEND TO SERVER
+
+const response = await fetch("/chat",{
+method:"POST",
+headers:{
+"Content-Type":"application/x-www-form-urlencoded"
+},
+body:"message="+encodeURIComponent(msg)
+})
+
+const data = await response.json()
+
+
+// BOT MESSAGE
+
+chatBox.innerHTML +=
+"<div style='margin:10px'>" +
+"<div style='background:#eee;padding:8px;border-radius:8px;display:inline-block'>" +
+data.reply +
+"</div></div>"
+
+
+// AUTO SCROLL
+
+chatBox.scrollTop = chatBox.scrollHeight
+
+
+// VOICE REPLY
+
+speak(data.reply)
+
+
+// CLEAR INPUT
+
+input.value=""
+
+}
+
+
+
+/* =========================
+VOICE INPUT
+========================= */
+
+function startVoice(){
+
+const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition
+
+if(!SpeechRecognition){
+
+alert("Voice recognition not supported in this browser")
+return
+
+}
+
+const recognition = new SpeechRecognition()
+
+recognition.lang="en-US"
+
+recognition.start()
+
+recognition.onresult = function(event){
+
+const speech = event.results[0][0].transcript
+
+input.value = speech
+
+sendMessage()
+
+}
+
+}
+
+
+
+/* =========================
+VOICE OUTPUT
+========================= */
+
+function speak(text){
+
+const speech = new SpeechSynthesisUtterance(text)
+
+speech.lang="en-US"
+
+window.speechSynthesis.speak(speech)
+
+}
+
+</script>
+
+
+{% endblock %}

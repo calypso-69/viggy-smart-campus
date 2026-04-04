@@ -1,98 +1,74 @@
-<!DOCTYPE html>
-<html>
-<head>
-    <title>VIGGY Feedback</title>
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
-</head>
+{% extends "base.html" %}
 
-<body class="bg-light">
+{% block content %}
 
-<div class="container mt-5">
-    <div class="card shadow p-4">
+<div class="container mt-5" style="max-width:600px;">
 
-        <h2 class="text-center">📝 Anonymous College Feedback</h2>
-        <p class="text-center text-muted">No name. No identity. Just honesty.</p>
+<div class="viggy-card p-4 shadow">
 
-        <form method="POST">
+<h3 class="text-center fw-bold mb-3">📝 Anonymous Feedback</h3>
+<p class="text-center text-muted mb-4">
+Help us improve the college experience
+</p>
 
-            <label>🚻 Bathroom</label>
-            <label class="fw-bold">🚻 Bathroom</label><br>
-<div class="mb-3">
-    <input type="radio" name="bathroom" value="1"> 1
-    <input type="radio" name="bathroom" value="2"> 2
-    <input type="radio" name="bathroom" value="3"> 3
-    <input type="radio" name="bathroom" value="4"> 4
-    <input type="radio" name="bathroom" value="5"> 5
+<form method="POST">
+
+<!-- CATEGORY -->
+<label class="fw-bold mb-2">Select Feedback Category</label>
+
+<select name="category" class="form-control mb-3" required>
+
+<option value="">Choose category</option>
+<option value="Bathroom">Bathroom</option>
+<option value="Cleanliness">Cleanliness</option>
+<option value="Teachers">Teachers</option>
+<option value="Subjects">Subjects</option>
+<option value="Infrastructure">Infrastructure</option>
+<option value="Security">Security</option>
+<option value="Overall">Overall Experience</option>
+
+</select>
+
+<!-- RATING -->
+<label class="fw-bold mb-2">Rating</label>
+
+<div class="mb-4">
+
+<input type="radio" name="rating" value="1"> ⭐  
+<input type="radio" name="rating" value="2"> ⭐⭐  
+<input type="radio" name="rating" value="3"> ⭐⭐⭐  
+<input type="radio" name="rating" value="4"> ⭐⭐⭐⭐  
+<input type="radio" name="rating" value="5" required> ⭐⭐⭐⭐⭐  
+
 </div>
 
-            <label>🧹 Cleanliness</label>
-<label class="fw-bold">🧹 Cleanliness</label><br>
-<div class="mb-3">
-    <input type="radio" name="cleanliness" value="1"> 1
-    <input type="radio" name="cleanliness" value="2"> 2
-    <input type="radio" name="cleanliness" value="3"> 3
-    <input type="radio" name="cleanliness" value="4"> 4
-    <input type="radio" name="cleanliness" value="5"> 5
-</div>
-            <label>👨‍🏫 Teachers</label>
-<label class="fw-bold">👨‍🏫 Teachers</label><br>
-<div class="mb-3">
-    <input type="radio" name="teachers" value="1"> 1
-    <input type="radio" name="teachers" value="2"> 2
-    <input type="radio" name="teachers" value="3"> 3
-    <input type="radio" name="teachers" value="4"> 4
-    <input type="radio" name="teachers" value="5"> 5
-</div>
-            <label>📘 Subjects</label>
-            <label class="fw-bold">📘 Subjects</label><br>
-<div class="mb-3">
-    <input type="radio" name="subjects" value="1"> 1
-    <input type="radio" name="subjects" value="2"> 2
-    <input type="radio" name="subjects" value="3"> 3
-    <input type="radio" name="subjects" value="4"> 4
-    <input type="radio" name="subjects" value="5"> 5
+<!-- COMMENT -->
+
+<label class="fw-bold mb-2">Additional Comment (Optional)</label>
+
+<textarea
+name="comment"
+class="form-control mb-4"
+rows="3"
+placeholder="Write your opinion...">
+</textarea>
+
+<button class="btn btn-success w-100">
+Submit Feedback
+</button>
+
+</form>
+
+<div class="text-center mt-3">
+
+<a href="/student" class="btn btn-outline-secondary">
+⬅ Back to Dashboard
+</a>
+
 </div>
 
-            <label>🏢 Infrastructure</label>
-            <label class="fw-bold">🏢 Infrastructure</label><br>
-<div class="mb-3">
-    <input type="radio" name="infrastructure" value="1"> 1
-    <input type="radio" name="infrastructure" value="2"> 2
-    <input type="radio" name="infrastructure" value="3"> 3
-    <input type="radio" name="infrastructure" value="4"> 4
-    <input type="radio" name="infrastructure" value="5"> 5
 </div>
 
-            <label>🛡️ Security</label>
-            <label class="fw-bold">🛡️ Security</label><br>
-<div class="mb-3">
-    <input type="radio" name="security" value="1"> 1
-    <input type="radio" name="security" value="2"> 2
-    <input type="radio" name="security" value="3"> 3
-    <input type="radio" name="security" value="4"> 4
-    <input type="radio" name="security" value="5"> 5
-</div>
-            <label>⭐ Overall Experience</label>
-            <label class="fw-bold">⭐ Overall Experience</label><br>
-<div class="mb-3">
-    <input type="radio" name="overall" value="1"> 1
-    <input type="radio" name="overall" value="2"> 2
-    <input type="radio" name="overall" value="3"> 3
-    <input type="radio" name="overall" value="4"> 4
-    <input type="radio" name="overall" value="5"> 5
 </div>
 
-            <label class="fw-bold">💬 Additional Comments (Optional)</label>
-<textarea name="comment" class="form-control mb-3" rows="3"></textarea>
-
-            <button class="btn btn-success w-100">Submit Feedback</button>
-
-        </form>
-
-        <a href="/" class="btn btn-link mt-3">⬅ Back to Home</a>
-
-    </div>
-</div>
-
-</body>
-</html>
+{% endblock %}

@@ -1,25 +1,87 @@
 {% extends "base.html" %}
 {% block content %}
 
-<div class="text-center mt-5">
-
-   <h1 class="display-3 fw-bold text-primary">
-    🤖 VIGGY
-</h1>
-    <p class="lead">
-        Smart Campus Platform for
-        <br>
-        <strong>VIGNAN INSTITUTE OF INFORMATION TECHNOLOGY</strong>
-    </p>
-
-    <p class="text-muted mt-3">
-        Navigation • Monitoring • Feedback • Transparency
-    </p>
-
-    <a href="/login" class="btn btn-warning btn-lg mt-4 px-5">
-        Enter System →
-    </a>
-
+<!-- 🌈 Decorative Background -->
+<div class="position-fixed top-0 start-0 w-100 h-100 overflow-hidden" style="z-index:-1;">
+    <div class="floating-shape"
+         style="background:#667eea;width:280px;height:280px;top:-100px;left:-100px;"></div>
+    <div class="floating-shape"
+         style="background:#00d2ff;width:200px;height:200px;bottom:15%;right:-60px;"></div>
 </div>
+
+<!-- 🏠 HERO SECTION -->
+<section class="container d-flex flex-column justify-content-center align-items-center text-center"
+         style="min-height: calc(100vh - 120px);">
+
+    <div class="animate-fade-in">
+
+        <span class="badge bg-light text-primary rounded-pill px-4 py-2 mb-4 shadow-sm fw-bold border">
+            🚀 Welcome to the Future of Education
+        </span>
+
+        <h1 class="display-3 fw-bold mb-3">
+            <span class="text-gradient">VIGGY</span>
+            <span class="d-block d-md-inline">Smart Campus</span>
+        </h1>
+
+        <p class="lead text-muted fw-medium mb-1">
+            Vignan Institute of Information Technology
+        </p>
+
+        <p class="text-secondary mb-5 mx-auto" style="max-width:640px;">
+            A next-generation smart campus platform that connects
+            students, faculty, and administration into one intelligent system.
+        </p>
+
+        <!-- CTA BUTTONS -->
+        <div class="d-flex flex-column flex-sm-row gap-3 justify-content-center">
+            <a href="/login" class="btn btn-viggy btn-lg px-5 shadow">
+                Enter App <i class="bi bi-arrow-right-circle ms-2"></i>
+            </a>
+            <a href="#features" class="btn btn-viggy-outline btn-lg px-4">
+                Learn More
+            </a>
+        </div>
+
+    </div>
+</section>
+
+<!-- ✨ FEATURES SECTION -->
+<section id="features" class="container pb-5">
+
+    <div class="row g-4 justify-content-center animate-fade-in delay-2">
+
+        <div class="col-md-4 col-lg-3">
+            <div class="viggy-card p-4 h-100 text-start border-bottom border-4 border-primary">
+                <i class="bi bi-mortarboard fs-2 text-primary mb-3"></i>
+                <h5 class="fw-bold">Student Success</h5>
+                <p class="small text-muted mb-0">
+                    Access campus maps, give feedback, and get instant assistance.
+                </p>
+            </div>
+        </div>
+
+        <div class="col-md-4 col-lg-3">
+            <div class="viggy-card p-4 h-100 text-start border-bottom border-4 border-info">
+                <i class="bi bi-lightbulb fs-2 text-info mb-3"></i>
+                <h5 class="fw-bold">Smart Faculty</h5>
+                <p class="small text-muted mb-0">
+                    Upload permissions, manage student records, and monitor activity.
+                </p>
+            </div>
+        </div>
+
+        <div class="col-md-4 col-lg-3">
+            <div class="viggy-card p-4 h-100 text-start border-bottom border-4 border-warning">
+                <i class="bi bi-shield-check fs-2 text-warning mb-3"></i>
+                <h5 class="fw-bold">Admin Control</h5>
+                <p class="small text-muted mb-0">
+                    Centralized analytics, feedback insights, and system oversight.
+                </p>
+            </div>
+        </div>
+
+    </div>
+</section>
 
 {% endblock %}
